@@ -1,0 +1,97 @@
+/**
+ * Page matière : QCM regroupés par type (cours, TD, TP) + examen blanc.
+ * URL : matiere.html?m=<id-matiere>
+ */
+(function () {
+  "use strict";
+
+  var RC = window.RC;
+
+  function quizUrl(matiereId, quizId, types) {
+    var url = "quiz.html?m=" + encodeURIComponent(matiereId) + "&q=" + encodeURIComponent(quizId);
+    return types ? url + "&types=" + encodeURIComponent(types) : url;
+  }
+
+  function bestScoreNode(matiereId, quizKey) {
+    var best = RC.storage.getBest(matiereId, quizKey);
+    if (!best) return RC.el("span", { className: "badge badge-muted" }, "Pas encore fait");
+    return RC.el("span", { className: "badge badge-" + RC.level(best.pct), title: "Le " + RC.formatDate(best.date) },
+      "Meilleur score : " + best.pct + " %");
+  }
+
+  function renderQuizRow(matiere, quiz) {
+    var n = RC.countQuestions(matiere.id, quiz.id);
+    return RC.el("li", { className: "quiz-row" }, [
+      RC.el("div", { className: "quiz-row-main" }, [
+        RC.el("a", { className: "quiz-row-title", href: quizUrl(matiere.id, quiz.id) }, quiz.titre),
+        RC.el("p", { className: "quiz-row-desc" }, quiz.description)
+      ]),
+      RC.el("div", { className: "quiz-row-side" }, [
+        RC.el("span", { className: "quiz-row-count" }, RC.plural(n, "question")),
+        bestScoreNode(matiere.id, quiz.id)
+      ])
+    ]);
+  }
+
+  function renderSection(matiere, type) {
+    var quizzes = matiere.quizzes.filter(function (q) { return q.type === type; });
+    if (!quizzes.length) return null;
+    var total = quizzes.reduce(function (sum, q) { return sum + RC.countQuestions(matiere.id, q.id); }, 0);
+    return RC.el("section", { className: "section", id: type }, [
+      RC.el("div", { className: "section-head" }, [
+        RC.el("h2", {}, RC.types[type].plural),
+        RC.el("a", { className: "btn btn-small", href: quizUrl(matiere.id, "tout", type) },
+          RC.types[type].mix + " (" + total + " q.)")
+      ]),
+      RC.el("ul", { className: "quiz-list" }, quizzes.map(function (q) { return renderQuizRow(matiere, q); }))
+    ]);
+  }
+
+  function renderExam(matiere) {
+    var total = matiere.quizzes.reduce(function (sum, q) { return sum + RC.countQuestions(matiere.id, q.id); }, 0);
+    return RC.el("section", { className: "section exam-box", id: "examen" }, [
+      RC.el("h2", {}, "Examen blanc : tout réviser"),
+      RC.el("p", {}, "Un QCM qui pioche au hasard dans les cours, les TD et les TP (" + total +
+        " questions au total). Tu choisis le nombre de questions et les sources avant de commencer."),
+      RC.el("div", { className: "card-actions" }, [
+        RC.el("a", { className: "btn btn-primary", href: quizUrl(matiere.id, "tout") }, "Lancer l'examen blanc"),
+        bestScoreNode(matiere.id, "tout:cours,td,tp")
+      ])
+    ]);
+  }
+
+  function render(matiere) {
+    document.title = matiere.titre + " · " + RC.config.siteName;
+    RC.$("#crumb-matiere").textContent = matiere.titre;
+    RC.$("#matiere-code").textContent = matiere.code;
+    RC.$("#matiere-titre").textContent = matiere.titre;
+    RC.$("#matiere-description").textContent = matiere.description;
+
+    var toc = RC.clear(RC.$("#matiere-toc"));
+    Object.keys(RC.types).forEach(function (type) {
+      if (matiere.quizzes.some(function (q) { return q.type === type; })) {
+        toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#" + type }, RC.types[type].plural)]));
+      }
+    });
+    toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#examen" }, "Examen blanc")]));
+
+    var content = RC.clear(RC.$("#matiere-content"));
+    content.appendChild(renderExam(matiere));
+    Object.keys(RC.types).forEach(function (type) {
+      var section = renderSection(matiere, type);
+      if (section) content.appendChild(section);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var content = RC.$("#matiere-content");
+    var matiere = RC.findMatiere(RC.param("m") || (RC.catalogue[0] && RC.catalogue[0].id));
+    if (!matiere) {
+      RC.showError(content, "Cette matière n'existe pas.");
+      return;
+    }
+    RC.loadMatiere(matiere)
+      .then(function () { render(matiere); })
+      .catch(function (err) { RC.showError(content, err.message); });
+  });
+})();

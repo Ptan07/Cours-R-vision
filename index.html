@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Révision cours · QCM de révision R&amp;T</title>
+  <meta name="description" content="Site de révision avec des QCM sur les cours, les TD et les TP, matière par matière.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">Révision cours</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="matiere.html?m=reseaux-acces">Réseaux d'accès</a></li>
+          <li><a href="quiz.html?m=reseaux-acces&amp;q=tout">Examen blanc</a></li>
+          <li><a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="crumb-sep">/</span> <span>Révision cours</span>
+    </div>
+  </div>
+
+  <main id="content" class="container">
+    <section class="intro">
+      <h1>Réviser ses cours avec des QCM</h1>
+      <p class="lead">
+        Choisis une matière, puis entraîne-toi sur le cours, les TD ou les TP.
+        Chaque réponse est expliquée, et l'examen blanc mélange tout pour te tester comme le jour du contrôle.
+      </p>
+    </section>
+
+    <div class="layout">
+      <div class="layout-main">
+        <h2>Matières</h2>
+        <div id="matieres" class="card-grid">
+          <noscript>
+            <p class="notice notice-error">Ce site a besoin de JavaScript pour afficher les QCM.</p>
+          </noscript>
+        </div>
+
+        <h2>Comment ça marche</h2>
+        <ol class="steps">
+          <li><strong>Choisis un QCM</strong> : un cours, un TD, un TP, ou l'examen blanc qui mélange tout.</li>
+          <li><strong>Règle le tirage</strong> : nombre de questions et mode (entraînement avec correction immédiate, ou examen avec correction à la fin).</li>
+          <li><strong>Lis les explications</strong> : chaque question explique la bonne réponse.</li>
+          <li><strong>Refais tes erreurs</strong> : à la fin, un bouton relance seulement les questions ratées.</li>
+        </ol>
+        <p>Ton meilleur score est gardé dans ton navigateur (rien n'est envoyé en ligne).</p>
+      </div>
+
+      <aside class="layout-side" aria-label="Liens utiles">
+        <div class="side-box">
+          <h2>Liens</h2>
+          <ul class="link-list">
+            <li>Site en ligne :<br><a data-link="site" data-text="site-url" href="https://ptan07.github.io/Cours-R-vision/">https://ptan07.github.io/Cours-R-vision/</a></li>
+            <li>Code source :<br><a data-link="repo" data-text="repo-url" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">https://github.com/Ptan07/Cours-R-vision</a></li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <h2>Raccourcis</h2>
+          <ul class="link-list">
+            <li><a href="matiere.html?m=reseaux-acces#cours">Cours de réseaux d'accès</a></li>
+            <li><a href="matiere.html?m=reseaux-acces#td">TD corrigés</a></li>
+            <li><a href="matiere.html?m=reseaux-acces#tp">Travaux pratiques</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Révision cours · BUT R&amp;T · <span data-text="year">2026</span></p>
+      <p>
+        <a data-link="site" href="https://ptan07.github.io/Cours-R-vision/">Site en ligne</a> ·
+        <a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">Dépôt GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>
