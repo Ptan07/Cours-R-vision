@@ -30,6 +30,7 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 - **Examen blanc** : tirage au hasard parmi les cours, les TD et/ou les TP.
 - Bouton **« Refaire mes erreurs »** à la fin de chaque QCM.
 - **Meilleur score** gardé dans le navigateur (`localStorage`, rien n'est envoyé en ligne).
+- Thème sombre par défaut, avec un bouton « Clair / Sombre » dans l'en-tête (choix mémorisé).
 - Raccourcis clavier : `A`–`D` (ou `1`–`4`) pour répondre, `Entrée` pour continuer.
 - Site statique sans dépendance ni étape de build : il fonctionne aussi en ouvrant `index.html` directement.
 
@@ -44,7 +45,8 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
     ├── css/style.css           Styles (inspirés des sites Debian)
     ├── img/logo.svg
     ├── js/
-    │   ├── core.js             Espace de noms RC, utilitaires, scores, chargement des données
+    │   ├── theme.js            Applique le thème (sombre ou clair) avant l'affichage
+    │   ├── core.js             Espace de noms RC, utilitaires, scores, thème, chargement des données
     │   ├── catalogue.js        Liste des matières et des QCM
     │   └── pages/
     │       ├── home.js         Script de index.html

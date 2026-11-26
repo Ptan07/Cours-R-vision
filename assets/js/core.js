@@ -170,7 +170,7 @@
     }
   };
 
-  /** Remplit les liens communs (GitHub, site) présents dans l'en-tête et le pied de page. */
+  /** Remplit les liens communs (GitHub, site) et branche le bouton de thème. */
   RC.initLayout = function () {
     document.querySelectorAll("[data-link='repo']").forEach(function (a) { a.href = RC.config.repoUrl; });
     document.querySelectorAll("[data-link='site']").forEach(function (a) { a.href = RC.config.siteUrl; });
@@ -178,6 +178,35 @@
     document.querySelectorAll("[data-text='repo-url']").forEach(function (n) { n.textContent = RC.config.repoUrl; });
     var year = RC.$("[data-text='year']");
     if (year) year.textContent = String(new Date().getFullYear());
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      button.addEventListener("click", function () { RC.theme.toggle(); });
+    });
+    RC.theme.refreshButtons();
+  };
+
+  /* ---------- Thème clair / sombre ---------- */
+
+  RC.theme = {
+    key: RC.config.storagePrefix + "theme",
+    current: function () {
+      return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    },
+    set: function (theme) {
+      if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      try { window.localStorage.setItem(this.key, theme); } catch (e) { /* ignoré */ }
+      this.refreshButtons();
+    },
+    toggle: function () {
+      this.set(this.current() === "light" ? "dark" : "light");
+    },
+    refreshButtons: function () {
+      var isLight = this.current() === "light";
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+        button.textContent = isLight ? "☾ Sombre" : "☀ Clair";
+        button.setAttribute("aria-label", isLight ? "Passer au thème sombre" : "Passer au thème clair");
+      });
+    }
   };
 
   /** Affiche un message d'erreur lisible dans un conteneur. */
