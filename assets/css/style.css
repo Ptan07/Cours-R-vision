@@ -305,6 +305,17 @@ a:hover, a:focus { text-decoration: underline; }
 .exam-box h2 { border-bottom-color: var(--accent-border); margin-top: 1rem; }
 .exam-box p { margin: 0; }
 
+.fiche-box {
+  margin-top: 1.25rem;
+  padding: 0.25rem 1.25rem 1.25rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--link);
+  border-radius: var(--radius);
+}
+.fiche-box h2 { color: var(--text); margin-top: 1rem; }
+.fiche-box p { margin: 0; }
+
 /* ---------- Panneau générique (QCM) ---------- */
 .panel { padding: 1.75rem 0 0; }
 
@@ -421,6 +432,165 @@ a:hover, a:focus { text-decoration: underline; }
 .review-body p { margin: 0 0 0.35rem; }
 .text-bad { color: var(--bad); }
 
+/* ---------- Fiche des formules ---------- */
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.side-sticky { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+
+/* Barre d'outils */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.toolbar-search { flex: 1 1 16rem; }
+.toolbar-search input {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.toolbar-status { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); }
+.toolbar-status:empty { display: none; }
+.switch { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; font-size: 0.95rem; }
+.switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); }
+
+/* Méthode */
+.method-steps { padding-left: 1.25rem; }
+.method-steps li { margin-bottom: 0.6rem; }
+.table-wrap { overflow-x: auto; }
+.units-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.units-table th,
+.units-table td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.units-table th { background: var(--bg-soft); font-weight: 600; }
+.units-table td:first-child { white-space: nowrap; }
+
+/* Outil « Quelle formule ? » */
+.finder-results { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.finder-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.finder-item:visited { color: var(--text); }
+.finder-item:hover { border-color: var(--accent); background: var(--surface-hover); text-decoration: none; }
+.finder-arrow { color: var(--accent); font-weight: 600; }
+.finder-target { display: flex; flex-direction: column; gap: 0.15rem; }
+.finder-target strong { font-weight: 500; color: var(--link); }
+
+/* Formules mères et pièges */
+.meres { display: grid; gap: 0.6rem; }
+.mere {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+}
+.mere p { margin: 0.3rem 0 0; color: var(--text-soft); font-size: 0.95rem; }
+.mere-num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  background: var(--red);
+}
+.pitfalls { padding-left: 1.25rem; }
+.pitfalls li { margin-bottom: 0.35rem; }
+.pitfalls li::marker { color: var(--bad); }
+
+/* Cartes de formules */
+.section h3 { margin-top: 1.75rem; }
+.famille-intro { color: var(--muted); margin-top: 0; }
+.formula-grid { display: grid; gap: 1rem; }
+.formula-card {
+  padding: 1rem 1.2rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+.formula-card p { margin: 0.5rem 0 0; }
+.formula-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.formula-head h3 { margin: 0; }
+.formula-source { font-size: 0.8rem; color: var(--muted); }
+.formula-when { color: var(--text-soft); }
+
+.formula-box {
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+.formula-variants { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin-top: 0.5rem; color: var(--text-soft); }
+
+.formula-vars {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.9rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.93rem;
+}
+.formula-vars dt { font-weight: 600; }
+.formula-vars dt .math { font-size: 1rem; line-height: 1.5; }
+.formula-vars dd { margin: 0; color: var(--text-soft); line-height: 1.5; padding-top: 0.1rem; }
+.formula-example { font-size: 0.93rem; color: var(--text-soft); }
+
+.reveal-btn { display: none; margin-top: 0.75rem; }
+.hide-mode .formula-card:not(.is-revealed) .formula-secret { display: none; }
+.hide-mode .formula-card:not(.is-revealed) .reveal-btn { display: inline-flex; }
+
+.formula-card.is-highlighted { animation: highlight 2s ease-out; }
+@keyframes highlight {
+  0%, 30% { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 4px var(--accent); }
+  100% { border-color: var(--border); box-shadow: none; }
+}
+
+/* Mise en forme mathématique */
+.math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", Cambria, Georgia, serif; font-size: 1.05rem; line-height: 1.9; }
+.math-main { font-size: 1.3rem; color: var(--text); }
+.math sub, .math sup { font-size: 0.7em; line-height: 0; }
+.math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.15em; line-height: 1.25; }
+.math-num { padding: 0 0.2em 0.05em; border-bottom: 1px solid currentColor; }
+.math-den { padding: 0.05em 0.2em 0; }
+.math-sqrt { white-space: nowrap; }
+.math-root { font-family: var(--font); }
+
 /* ---------- Pied de page ---------- */
 .site-footer {
   background: var(--bg-soft);
@@ -438,6 +608,8 @@ a:hover, a:focus { text-decoration: underline; }
 }
 
 @media (max-width: 600px) {
+  .finder-item { grid-template-columns: 1fr; }
+  .finder-arrow { display: none; }
   h1 { font-size: 1.6rem; }
   .question { font-size: 1.2rem; }
   .brand-name { font-size: 1.25rem; }
@@ -453,4 +625,40 @@ a:hover, a:focus { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .progress-bar, .choice { transition: none; }
+}
+
+/* ---------- Impression (fiche papier) ---------- */
+@media print {
+  @page { margin: 1.2cm; }
+  :root {
+    color-scheme: light;
+    --accent: #c70036; --text: #000; --text-soft: #222; --muted: #444;
+    --border: #bbb; --bg: #fff; --bg-soft: #f3f3f3; --surface: #fff; --link: #000;
+  }
+  body { font-size: 9pt; line-height: 1.4; }
+  .site-header, .breadcrumbs, .site-footer, .layout-side, .toolbar, .skip-link,
+  #finder, .reveal-btn, .btn, .theme-toggle, .print-hide { display: none !important; }
+  .container { max-width: none; padding: 0; }
+  .layout { display: block; }
+  .intro { padding: 0; }
+  .lead { font-size: 9pt; }
+  h1 { font-size: 16pt; margin: 0 0 0.3rem; }
+  h2 { font-size: 12pt; margin: 0.8rem 0 0.4rem; break-after: avoid; }
+  h3 { font-size: 10pt; }
+  .section h3 { margin-top: 0.8rem; }
+  .method-steps li, .pitfalls li { margin-bottom: 0.15rem; }
+  .units-table th, .units-table td { padding: 0.2rem 0.4rem; }
+  .meres { grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+  .mere { padding: 0.35rem 0.5rem; }
+  .formula-grid { grid-template-columns: 1fr 1fr; gap: 0.35rem; }
+  .formula-card { padding: 0.4rem 0.55rem; break-inside: avoid; }
+  .formula-card p, .formula-example, .famille-intro { margin-top: 0.2rem; font-size: 8.5pt; }
+  .formula-box { margin: 0.3rem 0; padding: 0.3rem 0.5rem; }
+  .math { line-height: 1.45; font-size: 9.5pt; }
+  .math-main { font-size: 11pt; }
+  .formula-vars { font-size: 8.5pt; gap: 0 0.5rem; }
+  .formula-vars dt .math { font-size: 9pt; }
+  .hide-mode .formula-card .formula-secret { display: block !important; }
+  .mere, .units-table tr { break-inside: avoid; }
+  a { text-decoration: none; }
 }

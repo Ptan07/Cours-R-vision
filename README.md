@@ -7,7 +7,7 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 
 ## Contenu actuel
 
-**Réseaux d'accès (R&T, semestre 3)**, environ 300 questions :
+**Réseaux d'accès (R&T, semestre 3)**, 330 questions :
 
 | Type | QCM |
 |---|---|
@@ -22,6 +22,18 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 | TP | TP 3 · FTTH GPON |
 | TP | TP 4 · Antennes |
 | TP | TP 5 · Téléphonie 3G et 4G |
+| Formules | Quelle formule utiliser ? |
+
+## Fiche des formules
+
+La page **Fiche des formules** (`formules.html`) regroupe les 42 formules du cours, des TD et des TP, rangées en 7 familles. Pour chaque formule : la formule mise en forme, le sens de chaque lettre, **quand l'utiliser**, **comment la retenir** et un **exemple** tiré des exercices.
+
+- Méthode en 4 étapes et tableau « l'unité demandée te guide ».
+- Outil **« Quelle formule ? »** : on choisit ce qu'on cherche et sa situation, le site amène à la bonne formule.
+- Les 5 formules « mères » dont découlent les autres, et les pièges classiques.
+- **Mode entraînement** : les formules sont cachées, on les écrit de tête puis on vérifie.
+- Recherche instantanée et **version imprimable** (10 pages A4, en deux colonnes).
+- QCM associé : **« Quelle formule utiliser ? »** (situation d'exercice → bonne formule).
 
 ## Fonctionnalités
 
@@ -41,6 +53,7 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 ├── index.html                  Accueil : liste des matières
 ├── matiere.html                Page d'une matière : QCM par type + examen blanc
 ├── quiz.html                   Moteur de QCM (réglages → questions → résultats)
+├── formules.html               Fiche des formules (recherche, « Quelle formule ? », mode entraînement)
 └── assets/
     ├── css/style.css           Styles (inspirés des sites Debian)
     ├── img/logo.svg
@@ -48,14 +61,17 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
     │   ├── theme.js            Applique le thème (sombre ou clair) avant l'affichage
     │   ├── core.js             Espace de noms RC, utilitaires, scores, thème, chargement des données
     │   ├── catalogue.js        Liste des matières et des QCM
+    │   ├── math.js             Mise en forme des formules (fractions, indices, exposants)
     │   └── pages/
     │       ├── home.js         Script de index.html
     │       ├── matiere.js      Script de matiere.html
-    │       └── quiz.js         Script de quiz.html
+    │       ├── quiz.js         Script de quiz.html
+    │       └── formules.js     Script de formules.html
     └── data/
         └── reseaux-acces/      Une banque de questions par fichier
             ├── cours-fibre.js
             ├── td1-fibre.js
+            ├── fiche-formules.js   Données de la fiche des formules
             └── …
 ```
 
@@ -75,6 +91,26 @@ RC.registerQuiz("reseaux-acces", "tp3-gpon", [
 ```
 
 La bonne réponse est toujours dans `correct` : le site mélange les choix tout seul.
+
+## Ajouter une formule à la fiche
+
+Dans `assets/data/<matiere>/fiche-formules.js`, ajouter un objet dans une famille :
+
+```js
+{
+  id: "lambda",
+  nom: "Longueur d'onde",
+  formule: "λ = [c // f]",           // [a // b] = fraction, _{x} = indice, ^{x} = exposant, √{x} = racine
+  variantes: ["λ_{m} = [300 // f_{MHz}]"],
+  lettres: [["λ", "longueur d'onde (m)"], ["f", "fréquence (Hz)"]],
+  quand: "On te donne une fréquence et on parle de taille d'antenne…",
+  retenir: "λ en mètres = 300 / f en MHz.",
+  exemple: "5 GHz : λ = 6 cm (TP 4).",
+  source: "Cours 2 · TP 4"
+}
+```
+
+Pour qu'elle apparaisse dans l'outil « Quelle formule ? », ajouter aussi un cas `{ si: "...", f: "lambda" }` dans `finder`.
 
 ## Ajouter une matière
 

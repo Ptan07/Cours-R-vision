@@ -166,7 +166,7 @@
     event.preventDefault();
     var error = RC.$("#setup-error");
     if (state.quizId === "tout" && !state.types.length) {
-      error.textContent = "Choisis au moins une source (cours, TD ou TP).";
+      error.textContent = "Choisis au moins une source (cours, TD, TP ou formules).";
       return;
     }
     var count = parseInt(RC.$("#setup-count").value, 10);

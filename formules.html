@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche des formules · Révision cours</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">Révision cours</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="matiere.html?m=reseaux-acces">Réseaux d'accès</a></li>
+          <li><a href="formules.html?m=reseaux-acces" aria-current="page">Formules</a></li>
+          <li><a href="quiz.html?m=reseaux-acces&amp;q=tout">Examen blanc</a></li>
+          <li><a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">GitHub</a></li>
+          <li><button type="button" class="theme-toggle" data-theme-toggle>☀ Clair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="crumb-sep">/</span> <a href="index.html">Révision cours</a>
+      <span class="crumb-sep">/</span> <a id="crumb-matiere" href="index.html">Matière</a>
+      <span class="crumb-sep">/</span> <span>Fiche des formules</span>
+    </div>
+  </div>
+
+  <main id="content" class="container">
+    <section class="intro">
+      <p class="card-kicker" id="fiche-code"></p>
+      <h1 id="fiche-titre">Fiche des formules</h1>
+      <p class="lead" id="fiche-lead">
+        Toutes les formules du cours, des TD et des TP, expliquées simplement : ce que veut dire chaque lettre,
+        quand l'utiliser, comment la retenir, avec un exemple tiré des exercices.
+      </p>
+    </section>
+
+    <div class="layout">
+      <div class="layout-main">
+
+        <!-- Barre d'outils -->
+        <div class="toolbar" role="region" aria-label="Outils de la fiche">
+          <label class="toolbar-search">
+            <span class="sr-only">Rechercher une formule</span>
+            <input type="search" id="formula-search" placeholder="Rechercher : antenne, dBm, TOS, débit…" autocomplete="off">
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="hide-mode">
+            <span>Mode entraînement : cacher les formules</span>
+          </label>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-small" id="reveal-all" hidden>Tout révéler</button>
+            <button type="button" class="btn btn-small" id="print-btn">Imprimer la fiche</button>
+            <a class="btn btn-small btn-primary" id="qcm-link" href="#">QCM : quelle formule ?</a>
+          </div>
+          <p class="toolbar-status" id="toolbar-status" aria-live="polite"></p>
+        </div>
+
+        <!-- Méthode générale -->
+        <section class="section" id="methode">
+          <h2>Trouver la bonne formule en 4 étapes</h2>
+          <ol class="method-steps">
+            <li>
+              <strong>Regarde l'unité de ce qu'on te demande.</strong>
+              C'est le meilleur indice : elle te dit presque toujours quelle formule prendre (voir le tableau ci-dessous).
+            </li>
+            <li>
+              <strong>Souligne toutes les valeurs de l'énoncé, avec leur unité.</strong>
+              Une fréquence, une distance, un indice n, des dB/km, un gain en dBi… Chaque donnée est là pour une raison.
+            </li>
+            <li>
+              <strong>Choisis la formule qui relie ce que tu as à ce que tu cherches.</strong>
+              Utilise l'outil « Quelle formule ? » juste en dessous si tu hésites.
+            </li>
+            <li>
+              <strong>Convertis tout en unités de base, calcule, puis vérifie l'ordre de grandeur.</strong>
+              Mètres, hertz, secondes, watts. Une fibre qui perd 500 dB ou une antenne de 3 km, c'est une erreur.
+            </li>
+          </ol>
+
+          <h3>L'unité demandée te guide</h3>
+          <div class="table-wrap">
+            <table class="units-table">
+              <thead>
+                <tr><th scope="col">On te demande…</th><th scope="col">Pense à…</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>des <strong>dB</strong></td><td>10·log d'un rapport de puissances (20·log pour des tensions), ou des pertes à additionner</td></tr>
+                <tr><td>des <strong>dBm</strong> ou des <strong>dBW</strong></td><td>un bilan : puissance émise + gains − pertes</td></tr>
+                <tr><td>des <strong>mW</strong> ou des <strong>W</strong></td><td>10<sup>dBm/10</sup>, PIRE, ou P = U²/R</td></tr>
+                <tr><td>un <strong>pourcentage</strong> de puissance</td><td>10<sup>−A/10</sup>, ou TOS²</td></tr>
+                <tr><td>des <strong>mètres</strong> (une longueur)</td><td>λ = c/f, λ/2, distance = vitesse × temps (÷ 2 si aller-retour), l²/8R</td></tr>
+                <tr><td>des <strong>secondes</strong></td><td>temps = distance / vitesse, avec v = c/n</td></tr>
+                <tr><td>des <strong>W/m²</strong></td><td>P / (4π d²), multipliée par le gain g</td></tr>
+                <tr><td>des <strong>m²</strong></td><td>la surface effective g λ² / 4π (ou r × surface pour une parabole)</td></tr>
+                <tr><td>des <strong>dB/km</strong></td><td>la pente : dB perdus / km parcourus</td></tr>
+                <tr><td>des <strong>bit/s</strong></td><td>bits × nombre de fois par seconde</td></tr>
+                <tr><td>des <strong>Ω</strong>, un TOS ou un ROS</td><td>les formules d'adaptation d'antenne</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Outil de choix -->
+        <section class="section" id="finder">
+          <h2>Quelle formule ?</h2>
+          <p>Choisis ce que tu cherches, puis la situation qui ressemble à ton exercice : le site t'emmène à la bonne formule.</p>
+          <div class="field">
+            <label for="finder-select">Je cherche…</label>
+            <select id="finder-select"></select>
+          </div>
+          <ul class="finder-results" id="finder-results"></ul>
+        </section>
+
+        <!-- Mémorisation -->
+        <section class="section" id="retenir">
+          <h2>Comment les retenir</h2>
+          <p>
+            Pas besoin d'apprendre 40 formules par cœur : presque toutes découlent de 5 formules « mères ».
+            Apprends celles-ci, comprends d'où viennent les autres, et lis la ligne « Pour la retenir » de chaque carte.
+          </p>
+          <div class="meres" id="meres"></div>
+
+          <h3>Les pièges qui coûtent des points</h3>
+          <ul class="pitfalls" id="pieges"></ul>
+
+          <h3 class="print-hide">Pour t'entraîner</h3>
+          <ol class="steps print-hide">
+            <li>Coche <strong>« Mode entraînement »</strong> en haut : les formules sont cachées. Lis le nom et « Quand l'utiliser », écris la formule sur une feuille, puis clique sur « Voir la formule » pour vérifier.</li>
+            <li>Fais le <strong>QCM « Quelle formule utiliser ? »</strong> : on te décrit une situation d'exercice et tu choisis la bonne formule.</li>
+            <li>Refais un exercice de TD sans regarder le corrigé, en suivant les 4 étapes de la méthode.</li>
+          </ol>
+        </section>
+
+        <!-- Formules -->
+        <div id="familles">
+          <p class="loading">Chargement des formules…</p>
+        </div>
+        <p class="notice" id="no-result" hidden>Aucune formule ne correspond à ta recherche.</p>
+      </div>
+
+      <aside class="layout-side" aria-label="Sommaire de la fiche">
+        <div class="side-box side-sticky">
+          <h2>Sommaire</h2>
+          <ul class="link-list" id="fiche-toc">
+            <li><a href="#methode">Méthode en 4 étapes</a></li>
+            <li><a href="#finder">Quelle formule ?</a></li>
+            <li><a href="#retenir">Comment les retenir</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Révision cours · BUT R&amp;T · <span data-text="year">2026</span></p>
+      <p>
+        <a data-link="site" href="https://ptan07.github.io/Cours-R-vision/">Site en ligne</a> ·
+        <a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">Dépôt GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/math.js"></script>
+  <script src="assets/js/pages/formules.js"></script>
+</body>
+</html>

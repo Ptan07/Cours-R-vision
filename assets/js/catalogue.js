@@ -2,6 +2,8 @@
  * Catalogue des matières et des QCM.
  * Pour ajouter une matière : ajouter un objet ici, puis un dossier
  * assets/data/<id>/ contenant un fichier <quiz>.js par QCM.
+ * Avec `fiche: true`, la matière a aussi une fiche de formules
+ * (assets/data/<id>/fiche-formules.js, affichée par formules.html).
  */
 (function () {
   "use strict";
@@ -12,6 +14,7 @@
       titre: "Réseaux d'accès",
       code: "R&T · Semestre 3",
       description: "Fibre optique, boucle locale, FTTH et GPON, liaisons radio, antennes, ToIP et téléphonie mobile.",
+      fiche: true,
       quizzes: [
         {
           id: "cours-fibre",
@@ -78,6 +81,12 @@
           type: "tp",
           titre: "TP 5 · Téléphonie 3G et 4G",
           description: "IMEI, RSRP/RSRQ, PCI, LAI, codes 3G, messages d'appel, mise à jour de localisation, contexte PDP, TA."
+        },
+        {
+          id: "qcm-formules",
+          type: "formules",
+          titre: "Quelle formule utiliser ?",
+          description: "On te décrit une situation d'exercice : à toi de choisir la bonne formule. Pour s'entraîner avec la fiche des formules."
         }
       ]
     }

@@ -22,7 +22,8 @@
   RC.types = {
     cours: { label: "Cours", plural: "Cours", mix: "Mélanger tous les cours" },
     td: { label: "TD", plural: "Travaux dirigés", mix: "Mélanger tous les TD" },
-    tp: { label: "TP", plural: "Travaux pratiques", mix: "Mélanger tous les TP" }
+    tp: { label: "TP", plural: "Travaux pratiques", mix: "Mélanger tous les TP" },
+    formules: { label: "Formules", plural: "Formules", mix: "Mélanger les QCM de formules" }
   };
 
   /* ---------- Banques de questions ---------- */
@@ -37,6 +38,26 @@
   RC.registerQuiz = function (matiereId, quizId, questions) {
     if (!RC.banks[matiereId]) RC.banks[matiereId] = {};
     RC.banks[matiereId][quizId] = questions;
+  };
+
+  /** fiches[matiereId] = { meres, pieges, familles, finder } (fiche des formules) */
+  RC.fiches = {};
+
+  RC.registerFiche = function (matiereId, fiche) {
+    RC.fiches[matiereId] = fiche;
+  };
+
+  /** Charge la fiche des formules d'une matière (si elle en a une). */
+  RC.loadFiche = function (matiere) {
+    if (!matiere.fiche) return Promise.reject(new Error("Cette matière n'a pas encore de fiche de formules."));
+    if (RC.fiches[matiere.id]) return Promise.resolve(RC.fiches[matiere.id]);
+    return RC.loadScript(RC.config.dataPath + matiere.id + "/fiche-formules.js")
+      .then(function () { return RC.fiches[matiere.id]; });
+  };
+
+  /** Nombre total de formules d'une fiche. */
+  RC.countFormules = function (fiche) {
+    return fiche.familles.reduce(function (sum, f) { return sum + f.formules.length; }, 0);
   };
 
   RC.findMatiere = function (id) {

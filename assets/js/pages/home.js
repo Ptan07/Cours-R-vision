@@ -25,7 +25,10 @@
       RC.el("p", { className: "card-meta" }, countByType(matiere)),
       RC.el("div", { className: "card-actions" }, [
         RC.el("a", { className: "btn btn-primary", href: url }, "Réviser cette matière"),
-        RC.el("a", { className: "btn", href: "quiz.html?m=" + encodeURIComponent(matiere.id) + "&q=tout" }, "Examen blanc")
+        RC.el("a", { className: "btn", href: "quiz.html?m=" + encodeURIComponent(matiere.id) + "&q=tout" }, "Examen blanc"),
+        matiere.fiche
+          ? RC.el("a", { className: "btn", href: "formules.html?m=" + encodeURIComponent(matiere.id) }, "Fiche formules")
+          : null
       ])
     ]);
   }

@@ -40,8 +40,10 @@
     return RC.el("section", { className: "section", id: type }, [
       RC.el("div", { className: "section-head" }, [
         RC.el("h2", {}, RC.types[type].plural),
-        RC.el("a", { className: "btn btn-small", href: quizUrl(matiere.id, "tout", type) },
-          RC.types[type].mix + " (" + total + " q.)")
+        quizzes.length > 1
+          ? RC.el("a", { className: "btn btn-small", href: quizUrl(matiere.id, "tout", type) },
+              RC.types[type].mix + " (" + total + " q.)")
+          : null
       ]),
       RC.el("ul", { className: "quiz-list" }, quizzes.map(function (q) { return renderQuizRow(matiere, q); }))
     ]);
@@ -55,7 +57,20 @@
         " questions au total). Tu choisis le nombre de questions et les sources avant de commencer."),
       RC.el("div", { className: "card-actions" }, [
         RC.el("a", { className: "btn btn-primary", href: quizUrl(matiere.id, "tout") }, "Lancer l'examen blanc"),
-        bestScoreNode(matiere.id, "tout:cours,td,tp")
+        bestScoreNode(matiere.id, "tout:" + Object.keys(RC.types).sort().join(","))
+      ])
+    ]);
+  }
+
+  function renderFicheBox(matiere) {
+    if (!matiere.fiche) return null;
+    return RC.el("section", { className: "section fiche-box", id: "fiche" }, [
+      RC.el("h2", {}, "Fiche des formules"),
+      RC.el("p", {}, "Toutes les formules du cours, des TD et des TP, avec quand les utiliser, comment les retenir, " +
+        "un outil « Quelle formule ? » et un mode entraînement pour les apprendre."),
+      RC.el("div", { className: "card-actions" }, [
+        RC.el("a", { className: "btn btn-primary", href: "formules.html?m=" + encodeURIComponent(matiere.id) }, "Ouvrir la fiche"),
+        RC.el("a", { className: "btn", href: quizUrl(matiere.id, "qcm-formules") }, "QCM : quelle formule ?")
       ])
     ]);
   }
@@ -74,9 +89,12 @@
       }
     });
     toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#examen" }, "Examen blanc")]));
+    if (matiere.fiche) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#fiche" }, "Fiche des formules")]));
 
     var content = RC.clear(RC.$("#matiere-content"));
     content.appendChild(renderExam(matiere));
+    var ficheBox = renderFicheBox(matiere);
+    if (ficheBox) content.appendChild(ficheBox);
     Object.keys(RC.types).forEach(function (type) {
       var section = renderSection(matiere, type);
       if (section) content.appendChild(section);
