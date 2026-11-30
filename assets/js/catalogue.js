@@ -4,6 +4,8 @@
  * assets/data/<id>/ contenant un fichier <quiz>.js par QCM.
  * Avec `fiche: true`, la matière a aussi une fiche de formules
  * (assets/data/<id>/fiche-formules.js, affichée par formules.html).
+ * Avec `cours: true`, elle a une fiche de cours expliquée
+ * (assets/data/<id>/fiche-cours.js, affichée par cours.html).
  */
 (function () {
   "use strict";
@@ -87,6 +89,39 @@
           type: "formules",
           titre: "Quelle formule utiliser ?",
           description: "On te décrit une situation d'exercice : à toi de choisir la bonne formule. Pour s'entraîner avec la fiche des formules."
+        }
+      ]
+    },
+    {
+      id: "wifi-avance",
+      titre: "Wi-Fi avancé",
+      code: "R&T · Wi-Fi d'entreprise",
+      description: "802.1X, EAP et RADIUS, serveur NPS, VLAN dynamiques avec UniFi, option DHCP 43, isolation avec iptables, pont Wi-Fi entre deux sites.",
+      cours: true,
+      quizzes: [
+        {
+          id: "cours-8021x",
+          type: "cours",
+          titre: "Ressource · 802.1X, EAP et RADIUS",
+          description: "Contrôle d'accès par port, supplicant, NAS, EAP et EAPOL, RADIUS (ports, messages, secret), PEAP, WPA2 Entreprise, attributs VLAN."
+        },
+        {
+          id: "cours-nps",
+          type: "cours",
+          titre: "Ressource · NPS, certificats et diagnostic",
+          description: "Rôles Windows Server, autorité de certification, clients RADIUS, stratégies réseau, événements 6272 et 6273, tcpdump."
+        },
+        {
+          id: "tp-nac",
+          type: "tp",
+          titre: "TP · 802.1X NAC avec UniFi et NPS",
+          description: "VLAN et trunks, routeur Linux, réinitialisation et adoption de l'AP, option 43, profil RADIUS, VLAN dynamiques, iptables, démonstration."
+        },
+        {
+          id: "tp-bridge",
+          type: "tp",
+          titre: "TP · Pont Wi-Fi entre deux sites",
+          description: "Mode pont, point d'accès PtP et station, plan d'adressage, trunk à travers le pont, débits couche 1 et 4, SNR, Airview, iperf3."
         }
       ]
     }

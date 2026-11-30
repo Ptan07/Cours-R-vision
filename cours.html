@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche de cours · Révision cours</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;family=Fira+Mono&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">Révision cours</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="matiere.html?m=reseaux-acces" data-nav="reseaux-acces">Réseaux d'accès</a></li>
+          <li><a href="matiere.html?m=wifi-avance" data-nav="wifi-avance">Wi-Fi avancé</a></li>
+          <li><a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">GitHub</a></li>
+          <li><button type="button" class="theme-toggle" data-theme-toggle>☀ Clair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumbs">
+    <div class="container">
+      <span class="crumb-sep">/</span> <a href="index.html">Révision cours</a>
+      <span class="crumb-sep">/</span> <a id="crumb-matiere" href="index.html">Matière</a>
+      <span class="crumb-sep">/</span> <span>Fiche de cours</span>
+    </div>
+  </div>
+
+  <main id="content" class="container">
+    <section class="intro">
+      <p class="card-kicker" id="cours-code"></p>
+      <h1 id="cours-titre">Fiche de cours</h1>
+      <p class="lead" id="cours-lead"></p>
+      <div class="card-actions print-hide">
+        <a class="btn btn-primary" id="qcm-link" href="#">Faire les QCM</a>
+        <button type="button" class="btn" id="print-btn">Imprimer la fiche</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="layout-main" id="cours-content">
+        <p class="loading">Chargement de la fiche…</p>
+      </div>
+
+      <aside class="layout-side" aria-label="Sommaire de la fiche">
+        <div class="side-box side-sticky">
+          <h2>Sommaire</h2>
+          <ol class="link-list toc-numbered" id="cours-toc"></ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Révision cours · BUT R&amp;T · <span data-text="year">2026</span></p>
+      <p>
+        <a data-link="site" href="https://ptan07.github.io/Cours-R-vision/">Site en ligne</a> ·
+        <a data-link="repo" href="https://github.com/Ptan07/Cours-R-vision" rel="noopener">Dépôt GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+  <script src="assets/js/pages/cours.js"></script>
+</body>
+</html>

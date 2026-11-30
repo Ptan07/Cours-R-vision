@@ -55,6 +55,28 @@
       .then(function () { return RC.fiches[matiere.id]; });
   };
 
+  /** cours[matiereId] = { intro, sections } (fiche de cours expliquée) */
+  RC.cours = {};
+
+  RC.registerCours = function (matiereId, cours) {
+    RC.cours[matiereId] = cours;
+  };
+
+  /** Charge la fiche de cours d'une matière (si elle en a une). */
+  RC.loadCours = function (matiere) {
+    if (!matiere.cours) return Promise.reject(new Error("Cette matière n'a pas encore de fiche de cours."));
+    if (RC.cours[matiere.id]) return Promise.resolve(RC.cours[matiere.id]);
+    return RC.loadScript(RC.config.dataPath + matiere.id + "/fiche-cours.js")
+      .then(function () { return RC.cours[matiere.id]; });
+  };
+
+  /** Types de QCM présents dans une matière, dans l'ordre d'affichage. */
+  RC.matiereTypes = function (matiere) {
+    return Object.keys(RC.types).filter(function (type) {
+      return matiere.quizzes.some(function (q) { return q.type === type; });
+    });
+  };
+
   /** Nombre total de formules d'une fiche. */
   RC.countFormules = function (fiche) {
     return fiche.familles.reduce(function (sum, f) { return sum + f.formules.length; }, 0);
@@ -228,6 +250,14 @@
         button.setAttribute("aria-label", isLight ? "Passer au thème sombre" : "Passer au thème clair");
       });
     }
+  };
+
+  /** Marque dans le menu la matière en cours de consultation. */
+  RC.markNav = function (matiereId) {
+    document.querySelectorAll("[data-nav]").forEach(function (link) {
+      if (link.dataset.nav === matiereId) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
   };
 
   /** Affiche un message d'erreur lisible dans un conteneur. */

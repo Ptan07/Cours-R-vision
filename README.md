@@ -7,7 +7,7 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 
 ## Contenu actuel
 
-**Réseaux d'accès (R&T, semestre 3)**, 330 questions :
+**Réseaux d'accès (R&T, semestre 3)**, 330 questions et une fiche des formules :
 
 | Type | QCM |
 |---|---|
@@ -23,6 +23,19 @@ Site de révision avec des **QCM sur les cours, les TD et les TP**, matière par
 | TP | TP 4 · Antennes |
 | TP | TP 5 · Téléphonie 3G et 4G |
 | Formules | Quelle formule utiliser ? |
+
+**Wi-Fi avancé**, 116 questions et une fiche de cours :
+
+| Type | QCM |
+|---|---|
+| Cours | Ressource · 802.1X, EAP et RADIUS |
+| Cours | Ressource · NPS, certificats et diagnostic |
+| TP | TP · 802.1X NAC avec UniFi et NPS |
+| TP | TP · Pont Wi-Fi entre deux sites |
+
+## Fiche de cours (Wi-Fi avancé)
+
+La page **Fiche de cours** (`cours.html?m=wifi-avance`) explique tout le module en 17 parties : 802.1X, EAP/EAPOL et RADIUS (avec un schéma de l'échange), WPA2 Personnel ou Entreprise, VLAN dynamiques, NPS, diagnostic (6272/6273, tcpdump), TP NAC (architecture, switch, routeur Linux, option 43, UniFi, iptables, démonstration), TP pont Wi-Fi (principe, configuration, mesures, Airview, iperf3), rappels Wi-Fi et lexique. Chaque partie a un encadré « À retenir » et un lien vers le QCM correspondant. Les commandes ont un bouton « Copier », et la fiche est imprimable.
 
 ## Fiche des formules
 
@@ -54,6 +67,7 @@ La page **Fiche des formules** (`formules.html`) regroupe les 42 formules du cou
 ├── matiere.html                Page d'une matière : QCM par type + examen blanc
 ├── quiz.html                   Moteur de QCM (réglages → questions → résultats)
 ├── formules.html               Fiche des formules (recherche, « Quelle formule ? », mode entraînement)
+├── cours.html                  Fiche de cours expliquée (sommaire, schémas d'échanges, commandes)
 └── assets/
     ├── css/style.css           Styles (inspirés des sites Debian)
     ├── img/logo.svg
@@ -66,13 +80,17 @@ La page **Fiche des formules** (`formules.html`) regroupe les 42 formules du cou
     │       ├── home.js         Script de index.html
     │       ├── matiere.js      Script de matiere.html
     │       ├── quiz.js         Script de quiz.html
-    │       └── formules.js     Script de formules.html
+    │       ├── formules.js     Script de formules.html
+    │       └── cours.js        Script de cours.html
     └── data/
         └── reseaux-acces/      Une banque de questions par fichier
             ├── cours-fibre.js
             ├── td1-fibre.js
             ├── fiche-formules.js   Données de la fiche des formules
             └── …
+        └── wifi-avance/
+            ├── cours-8021x.js, cours-nps.js, tp-nac.js, tp-bridge.js
+            └── fiche-cours.js      Données de la fiche de cours
 ```
 
 ## Ajouter des questions

@@ -28,6 +28,9 @@
         RC.el("a", { className: "btn", href: "quiz.html?m=" + encodeURIComponent(matiere.id) + "&q=tout" }, "Examen blanc"),
         matiere.fiche
           ? RC.el("a", { className: "btn", href: "formules.html?m=" + encodeURIComponent(matiere.id) }, "Fiche formules")
+          : null,
+        matiere.cours
+          ? RC.el("a", { className: "btn", href: "cours.html?m=" + encodeURIComponent(matiere.id) }, "Fiche de cours")
           : null
       ])
     ]);

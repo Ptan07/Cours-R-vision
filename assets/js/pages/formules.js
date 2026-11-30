@@ -214,6 +214,7 @@
       return;
     }
 
+    RC.markNav(matiere.id);
     var crumb = RC.$("#crumb-matiere");
     crumb.textContent = matiere.titre;
     crumb.href = "matiere.html?m=" + encodeURIComponent(matiere.id);

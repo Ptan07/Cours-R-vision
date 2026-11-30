@@ -49,15 +49,35 @@
     ]);
   }
 
+  /** « les cours, les TD et les TP » selon les types présents dans la matière. */
+  function sourcesText(matiere) {
+    var names = RC.matiereTypes(matiere).map(function (t) {
+      return t === "cours" ? "les cours" : t === "formules" ? "les QCM de formules" : "les " + RC.types[t].label;
+    });
+    return names.length > 1 ? names.slice(0, -1).join(", ") + " et " + names[names.length - 1] : names.join("");
+  }
+
   function renderExam(matiere) {
     var total = matiere.quizzes.reduce(function (sum, q) { return sum + RC.countQuestions(matiere.id, q.id); }, 0);
     return RC.el("section", { className: "section exam-box", id: "examen" }, [
       RC.el("h2", {}, "Examen blanc : tout réviser"),
-      RC.el("p", {}, "Un QCM qui pioche au hasard dans les cours, les TD et les TP (" + total +
+      RC.el("p", {}, "Un QCM qui pioche au hasard dans " + sourcesText(matiere) + " (" + total +
         " questions au total). Tu choisis le nombre de questions et les sources avant de commencer."),
       RC.el("div", { className: "card-actions" }, [
         RC.el("a", { className: "btn btn-primary", href: quizUrl(matiere.id, "tout") }, "Lancer l'examen blanc"),
-        bestScoreNode(matiere.id, "tout:" + Object.keys(RC.types).sort().join(","))
+        bestScoreNode(matiere.id, "tout:" + RC.matiereTypes(matiere).slice().sort().join(","))
+      ])
+    ]);
+  }
+
+  function renderCoursBox(matiere) {
+    if (!matiere.cours) return null;
+    return RC.el("section", { className: "section fiche-box", id: "cours" }, [
+      RC.el("h2", {}, "Fiche de cours"),
+      RC.el("p", {}, "Tout le contenu expliqué simplement, partie par partie : principes, commandes commentées, " +
+        "schémas d'échanges, pièges et encadrés « À retenir », avec un lien vers le QCM de chaque partie."),
+      RC.el("div", { className: "card-actions" }, [
+        RC.el("a", { className: "btn btn-primary", href: "cours.html?m=" + encodeURIComponent(matiere.id) }, "Lire la fiche de cours")
       ])
     ]);
   }
@@ -77,6 +97,7 @@
 
   function render(matiere) {
     document.title = matiere.titre + " · " + RC.config.siteName;
+    RC.markNav(matiere.id);
     RC.$("#crumb-matiere").textContent = matiere.titre;
     RC.$("#matiere-code").textContent = matiere.code;
     RC.$("#matiere-titre").textContent = matiere.titre;
@@ -90,9 +111,12 @@
     });
     toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#examen" }, "Examen blanc")]));
     if (matiere.fiche) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#fiche" }, "Fiche des formules")]));
+    if (matiere.cours) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#cours" }, "Fiche de cours")]));
 
     var content = RC.clear(RC.$("#matiere-content"));
     content.appendChild(renderExam(matiere));
+    var coursBox = renderCoursBox(matiere);
+    if (coursBox) content.appendChild(coursBox);
     var ficheBox = renderFicheBox(matiere);
     if (ficheBox) content.appendChild(ficheBox);
     Object.keys(RC.types).forEach(function (type) {

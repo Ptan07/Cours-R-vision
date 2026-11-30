@@ -67,7 +67,7 @@
 
   function quizTitle() {
     if (state.quizId !== "tout") return RC.findQuiz(state.matiere, state.quizId).titre;
-    if (state.types.length === Object.keys(RC.types).length) return "Examen blanc · tout réviser";
+    if (state.types.length === RC.matiereTypes(state.matiere).length) return "Examen blanc · tout réviser";
     return "Révision mélangée · " + state.types.map(function (t) { return RC.types[t].label; }).join(" + ");
   }
 
@@ -97,7 +97,7 @@
     if (isAll) {
       sourcesField = RC.el("fieldset", { className: "field" }, [
         RC.el("legend", {}, "Sources"),
-        RC.el("div", { className: "checks" }, Object.keys(RC.types).map(function (type) {
+        RC.el("div", { className: "checks" }, RC.matiereTypes(state.matiere).map(function (type) {
           var n = state.matiere.quizzes
             .filter(function (q) { return q.type === type; })
             .reduce(function (sum, q) { return sum + RC.countQuestions(state.matiere.id, q.id); }, 0);
@@ -166,7 +166,7 @@
     event.preventDefault();
     var error = RC.$("#setup-error");
     if (state.quizId === "tout" && !state.types.length) {
-      error.textContent = "Choisis au moins une source (cours, TD, TP ou formules).";
+      error.textContent = "Choisis au moins une source.";
       return;
     }
     var count = parseInt(RC.$("#setup-count").value, 10);
@@ -414,8 +414,10 @@
       return;
     }
 
-    var typesParam = (RC.param("types") || Object.keys(RC.types).join(",")).split(",");
-    state.types = Object.keys(RC.types).filter(function (t) { return typesParam.indexOf(t) !== -1; });
+    var available = RC.matiereTypes(state.matiere);
+    var typesParam = (RC.param("types") || available.join(",")).split(",");
+    state.types = available.filter(function (t) { return typesParam.indexOf(t) !== -1; });
+    RC.markNav(state.matiere.id);
 
     var crumb = RC.$("#crumb-matiere");
     crumb.textContent = state.matiere.titre;

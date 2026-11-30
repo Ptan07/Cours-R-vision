@@ -591,6 +591,125 @@ a:hover, a:focus { text-decoration: underline; }
 .math-sqrt { white-space: nowrap; }
 .math-root { font-family: var(--font); }
 
+/* ---------- Fiche de cours ---------- */
+.cours-section { scroll-margin-top: 1rem; }
+.cours-body > * { margin-top: 0; margin-bottom: 1rem; }
+.cours-list, .cours-steps { padding-left: 1.25rem; }
+.cours-list li, .cours-steps li { margin-bottom: 0.4rem; }
+.cours-steps li::marker { color: var(--accent); font-weight: 600; }
+.cours-quiz { margin: 0.5rem 0 0; }
+
+code {
+  font-family: "Fira Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.05em 0.35em;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.cours-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.cours-table th, .cours-table td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+.cours-table th { background: var(--bg-soft); font-weight: 600; }
+.cours-table tbody tr:hover { background: var(--surface-hover); }
+
+.code-block { margin: 0 0 1rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.code-block figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.cours-code { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; background: var(--header-bg); line-height: 1.5; }
+.cours-code code { padding: 0; border: 0; background: none; font-size: 0.86rem; color: var(--text); white-space: pre; }
+
+.callout { padding: 0.75rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); border-left: 4px solid; }
+.callout p, .callout ul { margin: 0; }
+.callout ul { padding-left: 1.2rem; }
+.callout li { margin-bottom: 0.25rem; }
+.callout-title { font-weight: 600; margin-bottom: 0.35rem !important; }
+.callout-retenir { background: var(--good-bg); border-left-color: var(--good-fill); }
+.callout-retenir .callout-title { color: var(--good); }
+.callout-attention { background: var(--mid-bg); border-left-color: var(--mid); }
+.callout-attention .callout-title { color: var(--mid); }
+
+.toc-numbered { list-style: none; }
+.link-list a.is-current { color: var(--accent); font-weight: 500; }
+
+/* Diagramme de séquence */
+.sequence-wrap { overflow-x: auto; }
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(9rem, 1fr));
+  row-gap: 0.2rem;
+  padding: 0.75rem 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.seq-actor {
+  justify-self: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  margin: 0 0.25rem 0.5rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.seq-life { justify-self: center; width: 0; border-left: 1px dashed var(--border-strong); }
+.seq-msg {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+.seq-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 90%;
+  text-align: center;
+  font-size: 0.86rem;
+  padding: 0 0.4rem;
+  background: var(--surface);
+}
+.seq-num {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--red);
+  border-radius: 999px;
+  min-width: 1.2rem;
+  padding: 0 0.3rem;
+  text-align: center;
+}
+.seq-arrow {
+  position: relative;
+  align-self: stretch;
+  height: 0;
+  margin: 0.3rem calc(100% / var(--span) / 2) 0;
+  border-top: 2px solid var(--accent);
+}
+.seq-arrow::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  border: 5px solid transparent;
+}
+.to-right .seq-arrow::after { right: -2px; border-left: 8px solid var(--accent); border-right: 0; }
+.to-left .seq-arrow::after { left: -2px; border-right: 8px solid var(--accent); border-left: 0; }
+
 /* ---------- Pied de page ---------- */
 .site-footer {
   background: var(--bg-soft);
@@ -608,6 +727,8 @@ a:hover, a:focus { text-decoration: underline; }
 }
 
 @media (max-width: 600px) {
+  .sequence { grid-template-columns: repeat(var(--cols), minmax(7rem, 1fr)); }
+  .seq-text, .seq-actor { font-size: 0.78rem; }
   .finder-item { grid-template-columns: 1fr; }
   .finder-arrow { display: none; }
   h1 { font-size: 1.6rem; }
@@ -660,5 +781,8 @@ a:hover, a:focus { text-decoration: underline; }
   .formula-vars dt .math { font-size: 9pt; }
   .hide-mode .formula-card .formula-secret { display: block !important; }
   .mere, .units-table tr { break-inside: avoid; }
+  .callout, .code-block, .cours-table tr, .sequence { break-inside: avoid; }
+  .cours-code { background: #f3f3f3; }
+  .copy-btn, .cours-quiz { display: none !important; }
   a { text-decoration: none; }
 }
