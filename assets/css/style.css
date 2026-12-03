@@ -710,6 +710,73 @@ code {
 .to-right .seq-arrow::after { right: -2px; border-left: 8px solid var(--accent); border-right: 0; }
 .to-left .seq-arrow::after { left: -2px; border-right: 8px solid var(--accent); border-left: 0; }
 
+/* ---------- Notes ---------- */
+.matiere-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+.matiere-tab {
+  padding: 0.3rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+.matiere-tab:visited { color: var(--muted); }
+.matiere-tab:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+.matiere-tab[aria-current="page"] { color: #fff; background: var(--red); border-color: var(--red); }
+
+.note-list a { display: flex; flex-direction: column; gap: 0.05rem; padding: 0.1rem 0; }
+.note-list a:hover { text-decoration: none; }
+.note-list a:hover .note-list-title { text-decoration: underline; }
+.note-list-title { font-weight: 500; }
+.note-list-detail { font-size: 0.82rem; color: var(--muted); }
+.note-list a[aria-current="page"] .note-list-title { color: var(--accent); }
+.note-list a[aria-current="page"] { border-left: 3px solid var(--accent); padding-left: 0.5rem; margin-left: -0.6rem; }
+
+.note-head {
+  margin-top: 2rem;
+  padding: 0.9rem 1.25rem 1.1rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+}
+.note-head .note-title { margin: 0.1rem 0 0.4rem; padding: 0; border: 0; color: var(--text); font-size: 1.6rem; }
+.note-resume { margin: 0; color: var(--text-soft); }
+.note-head .card-actions { margin-top: 0.9rem; }
+
+.note-pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+
+/* Bloc-notes */
+.notepad-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 1.25rem 0 0.6rem;
+}
+.notepad-info { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; font-size: 0.9rem; color: var(--muted); }
+.notepad-status.is-error { color: var(--bad); }
+.notepad-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.notepad-text {
+  display: block;
+  width: 100%;
+  min-height: 26rem;
+  resize: vertical;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 0.9rem 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  tab-size: 4;
+}
+.notepad-text::placeholder { color: var(--muted); opacity: 0.85; }
+.notepad-text:focus { border-color: var(--accent); }
+.btn-danger, .btn-danger:hover { background: var(--bad-fill); border-color: var(--bad-fill); color: #fff; }
+
 /* ---------- Pied de page ---------- */
 .site-footer {
   background: var(--bg-soft);
@@ -722,7 +789,7 @@ code {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; gap: 0; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .layout-side { padding-top: 0.5rem; }
 }
 
@@ -754,8 +821,15 @@ code {
   :root {
     color-scheme: light;
     --accent: #c70036; --text: #000; --text-soft: #222; --muted: #444;
-    --border: #bbb; --bg: #fff; --bg-soft: #f3f3f3; --surface: #fff; --link: #000;
+    --border: #bbb; --border-strong: #999; --bg: #fff; --bg-soft: #f3f3f3; --surface: #fff; --link: #000;
+    --surface-hover: #fff; --header-bg: #f3f3f3;
+    --good: #1f7a3a; --good-bg: #e7f5eb; --good-fill: #1f7a3a;
+    --mid: #8a5a00; --mid-bg: #fff4d6;
+    --bad: #b3261e; --bad-bg: #fdecea;
   }
+  .cours-table { font-size: 8.5pt; }
+  .cours-table th, .cours-table td { padding: 0.2rem 0.45rem; }
+  .seq-text, .seq-actor { font-size: 8pt; }
   body { font-size: 9pt; line-height: 1.4; }
   .site-header, .breadcrumbs, .site-footer, .layout-side, .toolbar, .skip-link,
   #finder, .reveal-btn, .btn, .theme-toggle, .print-hide { display: none !important; }
@@ -784,5 +858,9 @@ code {
   .callout, .code-block, .cours-table tr, .sequence { break-inside: avoid; }
   .cours-code { background: #f3f3f3; }
   .copy-btn, .cours-quiz { display: none !important; }
+  .note-head { margin-top: 0.6rem; padding: 0.4rem 0.6rem; }
+  .note-head .note-title { font-size: 14pt; }
+  .notepad-bar { display: none; }
+  .notepad-text { border: 0; padding: 0; min-height: 0; background: none; }
   a { text-decoration: none; }
 }

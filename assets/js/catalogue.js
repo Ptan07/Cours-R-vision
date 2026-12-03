@@ -6,6 +6,9 @@
  * (assets/data/<id>/fiche-formules.js, affichée par formules.html).
  * Avec `cours: true`, elle a une fiche de cours expliquée
  * (assets/data/<id>/fiche-cours.js, affichée par cours.html).
+ * Avec `notes: true`, elle a des notes de synthèse de documents
+ * (assets/data/<id>/notes.js, affichées par notes.html). Le bloc-notes
+ * personnel de notes.html existe pour toutes les matières.
  */
 (function () {
   "use strict";
@@ -96,8 +99,9 @@
       id: "wifi-avance",
       titre: "Wi-Fi avancé",
       code: "R&T · Wi-Fi d'entreprise",
-      description: "802.1X, EAP et RADIUS, serveur NPS, VLAN dynamiques avec UniFi, option DHCP 43, isolation avec iptables, pont Wi-Fi entre deux sites.",
+      description: "802.1X, EAP et RADIUS, serveur NPS, VLAN dynamiques avec UniFi, option DHCP 43, isolation avec iptables, pont Wi-Fi entre deux sites, recommandations ANSSI et Wi-Fi 6.",
       cours: true,
+      notes: true,
       quizzes: [
         {
           id: "cours-8021x",
@@ -122,6 +126,24 @@
           type: "tp",
           titre: "TP · Pont Wi-Fi entre deux sites",
           description: "Mode pont, point d'accès PtP et station, plan d'adressage, trunk à travers le pont, débits couche 1 et 4, SNR, Airview, iperf3."
+        },
+        {
+          id: "anssi-wifi",
+          type: "doc",
+          titre: "ANSSI · Sécuriser un réseau Wi-Fi (2013 et 2026)",
+          description: "Risques du Wi-Fi, WEP, WPA, WPA2, WPA3, PMF, mode mixte, PSK, WPS, EAP, bonnes pratiques terminaux, bornes, architecture et administration."
+        },
+        {
+          id: "anssi-8021x",
+          type: "doc",
+          titre: "ANSSI · Guide de déploiement 802.1X (2018)",
+          description: "Vocabulaire, 4 étapes de connexion, méthodes EAP, recommandations R1 à R27, secret partagé, RadSec, VLAN statique ou dynamique, limites, MACsec, cas d'usage."
+        },
+        {
+          id: "cisco-wifi6",
+          type: "doc",
+          titre: "Cisco · Wi-Fi 6 (802.11ax)",
+          description: "OFDMA et RU, MU-MIMO montant, trigger frames, 1024-QAM, symboles et intervalles de garde, BSS Coloring, TWT, portée, débits, comparaison avec le 802.11ac."
         }
       ]
     }

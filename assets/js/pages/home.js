@@ -31,6 +31,9 @@
           : null,
         matiere.cours
           ? RC.el("a", { className: "btn", href: "cours.html?m=" + encodeURIComponent(matiere.id) }, "Fiche de cours")
+          : null,
+        matiere.notes
+          ? RC.el("a", { className: "btn", href: "notes.html?m=" + encodeURIComponent(matiere.id) }, "Notes")
           : null
       ])
     ]);

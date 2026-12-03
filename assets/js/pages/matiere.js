@@ -51,9 +51,7 @@
 
   /** « les cours, les TD et les TP » selon les types présents dans la matière. */
   function sourcesText(matiere) {
-    var names = RC.matiereTypes(matiere).map(function (t) {
-      return t === "cours" ? "les cours" : t === "formules" ? "les QCM de formules" : "les " + RC.types[t].label;
-    });
+    var names = RC.matiereTypes(matiere).map(function (t) { return RC.types[t].phrase; });
     return names.length > 1 ? names.slice(0, -1).join(", ") + " et " + names[names.length - 1] : names.join("");
   }
 
@@ -78,6 +76,19 @@
         "schémas d'échanges, pièges et encadrés « À retenir », avec un lien vers le QCM de chaque partie."),
       RC.el("div", { className: "card-actions" }, [
         RC.el("a", { className: "btn btn-primary", href: "cours.html?m=" + encodeURIComponent(matiere.id) }, "Lire la fiche de cours")
+      ])
+    ]);
+  }
+
+  function renderNotesBox(matiere) {
+    if (!matiere.notes) return null;
+    return RC.el("section", { className: "section fiche-box", id: "notes" }, [
+      RC.el("h2", {}, "Notes et bloc-notes"),
+      RC.el("p", {}, "La synthèse des documents de référence (recommandations de l'ANSSI, Wi-Fi 6), avec les tableaux " +
+        "à connaître, et un bloc-notes personnel enregistré dans ton navigateur pour écrire ce que tu veux retenir."),
+      RC.el("div", { className: "card-actions" }, [
+        RC.el("a", { className: "btn btn-primary", href: "notes.html?m=" + encodeURIComponent(matiere.id) }, "Lire les notes"),
+        RC.el("a", { className: "btn", href: "notes.html?m=" + encodeURIComponent(matiere.id) + "&n=perso" }, "Mon bloc-notes")
       ])
     ]);
   }
@@ -112,11 +123,14 @@
     toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#examen" }, "Examen blanc")]));
     if (matiere.fiche) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#fiche" }, "Fiche des formules")]));
     if (matiere.cours) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#cours" }, "Fiche de cours")]));
+    if (matiere.notes) toc.appendChild(RC.el("li", {}, [RC.el("a", { href: "#notes" }, "Notes et bloc-notes")]));
 
     var content = RC.clear(RC.$("#matiere-content"));
     content.appendChild(renderExam(matiere));
     var coursBox = renderCoursBox(matiere);
     if (coursBox) content.appendChild(coursBox);
+    var notesBox = renderNotesBox(matiere);
+    if (notesBox) content.appendChild(notesBox);
     var ficheBox = renderFicheBox(matiere);
     if (ficheBox) content.appendChild(ficheBox);
     Object.keys(RC.types).forEach(function (type) {

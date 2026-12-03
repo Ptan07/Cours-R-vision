@@ -18,12 +18,17 @@
     storagePrefix: "revision-cours:"
   };
 
-  /** Types de ressources, dans l'ordre d'affichage. */
+  /**
+   * Types de ressources, dans l'ordre d'affichage.
+   * label : badge court · plural : titre de section · mix : bouton de mélange
+   * phrase : forme utilisée dans une phrase (« pioche dans les cours, les TD… »)
+   */
   RC.types = {
-    cours: { label: "Cours", plural: "Cours", mix: "Mélanger tous les cours" },
-    td: { label: "TD", plural: "Travaux dirigés", mix: "Mélanger tous les TD" },
-    tp: { label: "TP", plural: "Travaux pratiques", mix: "Mélanger tous les TP" },
-    formules: { label: "Formules", plural: "Formules", mix: "Mélanger les QCM de formules" }
+    cours: { label: "Cours", plural: "Cours", mix: "Mélanger tous les cours", phrase: "les cours" },
+    td: { label: "TD", plural: "Travaux dirigés", mix: "Mélanger tous les TD", phrase: "les TD" },
+    tp: { label: "TP", plural: "Travaux pratiques", mix: "Mélanger tous les TP", phrase: "les TP" },
+    doc: { label: "Documents", plural: "Documents de référence", mix: "Mélanger tous les documents", phrase: "les documents de référence" },
+    formules: { label: "Formules", plural: "Formules", mix: "Mélanger les QCM de formules", phrase: "les QCM de formules" }
   };
 
   /* ---------- Banques de questions ---------- */
@@ -68,6 +73,21 @@
     if (RC.cours[matiere.id]) return Promise.resolve(RC.cours[matiere.id]);
     return RC.loadScript(RC.config.dataPath + matiere.id + "/fiche-cours.js")
       .then(function () { return RC.cours[matiere.id]; });
+  };
+
+  /** notes[matiereId] = { intro, notes: [{ id, titre, source, resume, quiz, sections }] } */
+  RC.notes = {};
+
+  RC.registerNotes = function (matiereId, notes) {
+    RC.notes[matiereId] = notes;
+  };
+
+  /** Charge les notes de synthèse d'une matière (liste vide si elle n'en a pas). */
+  RC.loadNotes = function (matiere) {
+    if (!matiere.notes) return Promise.resolve({ intro: "", notes: [] });
+    if (RC.notes[matiere.id]) return Promise.resolve(RC.notes[matiere.id]);
+    return RC.loadScript(RC.config.dataPath + matiere.id + "/notes.js")
+      .then(function () { return RC.notes[matiere.id]; });
   };
 
   /** Types de QCM présents dans une matière, dans l'ordre d'affichage. */
